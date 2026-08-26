@@ -488,10 +488,29 @@ export function analyseImages(page: ParsedPage): SectionResult {
         'Images',
         'needs-work',
         'None found',
-        'No images detected on this page. Images can improve engagement and help illustrate your content.',
+        'No <img> tags detected on this page. Images shown via CSS backgrounds or inline SVG are not counted, so a page can look illustrated and still report none here.',
         'Consider adding relevant images to support your content. Every image should have descriptive alt text.',
         5,
         5,
+      ),
+    );
+    // The remaining 10 points belong to alt-text quality, which cannot be
+    // assessed without images. Shown explicitly so the section adds up: without
+    // this row the header reads 5/15 while the checks below it total 5/5, and
+    // nothing on screen accounts for the difference.
+    //
+    // The 5-of-15 score itself is deliberate and must not change here — it
+    // mirrors Content Checker Pro (AEO-Audit-Tool server/src/precompute.js:311,
+    // "no images = 5/15"), and the two tools must score a page identically.
+    checks.push(
+      check(
+        'Alt text coverage',
+        'needs-work',
+        'No images to check',
+        'Alt text is worth 10 points, awarded on how many of your images carry a useful description. With no images on the page there is nothing to score, so these points are unavailable rather than lost to a mistake.',
+        'Add images with descriptive alt text to earn these points.',
+        0,
+        10,
       ),
     );
     return { name: 'Images', icon: 'image', checks, score: 5, maxScore: 15 };

@@ -1,13 +1,6 @@
-type Env = Record<string, unknown>;
+import { isHtmlContentType, validateTarget } from '../../src/services/urlGuard';
 
-const BLOCKED_PATTERNS = [
-  /^10\./,
-  /^172\.(1[6-9]|2\d|3[01])\./,
-  /^192\.168\./,
-  /^127\./,
-  /^0\./,
-  /localhost/i,
-];
+type Env = Record<string, unknown>;
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
@@ -34,29 +27,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   const url = new URL(context.request.url);
-  const targetUrl = url.searchParams.get('url');
+  const guard = validateTarget(url.searchParams.get('url'));
 
-  if (!targetUrl) {
-    return new Response('Missing "url" parameter', { status: 400 });
-  }
-
-  let parsed: URL;
-  try {
-    parsed = new URL(targetUrl);
-  } catch {
-    return new Response('Invalid URL', { status: 400 });
-  }
-
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-    return new Response('Only HTTP/HTTPS URLs are allowed', { status: 400 });
-  }
-
-  if (BLOCKED_PATTERNS.some((p) => p.test(parsed.hostname))) {
-    return new Response('Private/local URLs are not allowed', { status: 400 });
+  if (!guard.ok) {
+    return new Response(guard.message, { status: guard.status });
   }
 
   try {
-    const response = await fetch(targetUrl, {
+    const response = await fetch(guard.url.toString(), {
       headers: {
         'User-Agent':
           'Mozilla/5.0 (compatible; ContentChecker/1.0; +https://contentchecker.davidtiong.com)',
@@ -65,8 +43,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       redirect: 'follow',
     });
 
-    const contentType = response.headers.get('content-type') ?? '';
-    if (!contentType.includes('text/html') && !contentType.includes('xhtml')) {
+    if (!isHtmlContentType(response.headers.get('content-type'))) {
       return new Response('URL did not return HTML content', { status: 400 });
     }
 

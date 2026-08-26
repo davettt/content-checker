@@ -18,12 +18,12 @@ Every check includes a plain-English explanation and a "how to fix" recommendati
 
 ## Tech Stack
 
-| Component    | Technology                   |
-| ------------ | ---------------------------- |
-| Frontend     | React 19 + TypeScript + Vite |
-| Styling      | Tailwind CSS v4              |
-| Proxy        | Cloudflare Pages Function    |
-| Code Quality | ESLint, Prettier, TypeScript |
+| Component    | Technology                                                          |
+| ------------ | ------------------------------------------------------------------- |
+| Frontend     | React 19 + TypeScript + Vite                                        |
+| Styling      | Tailwind CSS v4                                                     |
+| Proxy        | Cloudflare Pages Function                                           |
+| Code Quality | ESLint, Prettier, TypeScript, html-validate, eslint-plugin-security |
 
 ## Architecture
 
@@ -39,6 +39,12 @@ npm run dev          # Vite dev server with local fetch proxy
 ```
 
 The dev server includes an inline fetch proxy (in `vite.config.ts`) that mirrors the Cloudflare Function, so everything works locally without Cloudflare.
+
+## Testing
+
+Unit tests live in `tests/unit.js` and run with `npm run test:unit`. There is no test framework — assertions are inline using helpers from `tests/util.js`. Node 24 strips TypeScript natively, so `.ts` sources are imported directly without a build step.
+
+Coverage includes the deterministic scoring logic in `src/services/analyser.ts` and the SSRF guard in `src/services/urlGuard.ts`. There are no smoke or integration tiers because this project has no server — it is static Cloudflare Pages plus one Pages Function.
 
 ## Build & Deploy
 
@@ -56,6 +62,8 @@ npm run format       # Prettier
 npm run type-check   # TypeScript
 npm run quality      # All of the above
 npm run check        # Quality + npm audit
+npm run test         # Unit tests (analyser scoring + URL guard)
+npm run validate     # Fast checks: lint, HTML validation, format, types
 ```
 
 ## Project Structure
@@ -73,7 +81,8 @@ content-checker/
 │   │   └── UpgradeCallout.tsx
 │   ├── services/
 │   │   ├── analyser.ts   # All scoring logic (19 checks, 5 categories)
-│   │   └── fetchPage.ts  # URL fetching + HTML parsing via DOMParser
+│   │   ├── fetchPage.ts  # URL fetching + HTML parsing via DOMParser
+│   │   └── urlGuard.ts   # Shared SSRF/URL validation for both fetch proxies
 │   ├── types/index.ts    # TypeScript interfaces
 │   ├── App.tsx
 │   └── main.tsx
@@ -81,6 +90,9 @@ content-checker/
 │   └── api/fetch.ts      # Cloudflare Pages Function (CORS proxy)
 ├── public/
 │   └── favicon.svg
+├── tests/
+│   ├── unit.js           # Unit tests for analyser and urlGuard
+│   └── util.js           # Assertion helpers
 └── index.html
 ```
 

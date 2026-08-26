@@ -71,12 +71,10 @@ export function UpgradeCallout({ sections }: UpgradeCalloutProps) {
         rel="noopener noreferrer"
         className="mt-5 inline-block rounded-lg bg-stone-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-stone-800"
       >
-        Content Checker Pro —{' '}
-        <span className="line-through opacity-60">$99</span> $49 AUD
+        Content Checker Pro — $10 USD
       </a>
       <p className="mt-2 text-xs text-stone-400">
-        Half price launch offer — ends July 2026. One-time purchase, no
-        subscription.
+        One-time purchase, no subscription.
       </p>
     </div>
   );

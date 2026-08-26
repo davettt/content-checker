@@ -30,3 +30,11 @@ CLAUDE.md
 # Environment
 .env
 .env.*
+
+# Build-policy gate markers (generated)
+.policy/
+
+# Private / agent-local (build-policy template)
+local_data/
+CLAUDE.local.md
+AGENTS.md

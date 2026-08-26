@@ -1,0 +1,156 @@
+{
+  "@eslint/js": {
+    "repo": "https://github.com/eslint/eslint",
+    "publisher": "openjsfoundation",
+    "weeklyDownloads": 143243415,
+    "versions": 88,
+    "verified": "2026-08-26"
+  },
+  "@tailwindcss/vite": {
+    "repo": "https://github.com/tailwindlabs/tailwindcss",
+    "publisher": "reinink",
+    "weeklyDownloads": 46355115,
+    "versions": 925,
+    "verified": "2026-08-26"
+  },
+  "@types/node": {
+    "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "publisher": "types",
+    "weeklyDownloads": 422651310,
+    "versions": 2357,
+    "verified": "2026-08-26"
+  },
+  "@types/react": {
+    "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "publisher": "types",
+    "weeklyDownloads": 160921549,
+    "versions": 706,
+    "verified": "2026-08-26"
+  },
+  "@types/react-dom": {
+    "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "publisher": "types",
+    "weeklyDownloads": 133760382,
+    "versions": 184,
+    "verified": "2026-08-26"
+  },
+  "@vitejs/plugin-react": {
+    "repo": "https://github.com/vitejs/vite-plugin-react",
+    "publisher": "yyx990803",
+    "weeklyDownloads": 84161172,
+    "versions": 87,
+    "verified": "2026-08-26"
+  },
+  "eslint": {
+    "repo": "https://github.com/eslint/eslint",
+    "publisher": "openjsfoundation",
+    "weeklyDownloads": 159688201,
+    "versions": 428,
+    "verified": "2026-08-26"
+  },
+  "eslint-plugin-react-hooks": {
+    "repo": "https://github.com/facebook/react",
+    "publisher": "react-bot",
+    "weeklyDownloads": 98616097,
+    "versions": 2756,
+    "verified": "2026-08-26"
+  },
+  "eslint-plugin-react-refresh": {
+    "repo": "https://github.com/ArnaudBarre/eslint-plugin-react-refresh",
+    "publisher": "arnaud-barre",
+    "weeklyDownloads": 41497753,
+    "versions": 45,
+    "verified": "2026-08-26"
+  },
+  "eslint-plugin-security": {
+    "repo": "https://github.com/eslint-community/eslint-plugin-security",
+    "publisher": "nzakas",
+    "weeklyDownloads": 4038547,
+    "versions": 16,
+    "verified": "2026-08-26"
+  },
+  "globals": {
+    "repo": "https://github.com/sindresorhus/globals",
+    "publisher": "byk",
+    "weeklyDownloads": 271323205,
+    "versions": 141,
+    "verified": "2026-08-26"
+  },
+  "html-validate": {
+    "repo": "https://gitlab.com/html-validate/html-validate",
+    "publisher": "ext",
+    "weeklyDownloads": 444254,
+    "versions": 340,
+    "verified": "2026-08-26"
+  },
+  "husky": {
+    "repo": "https://github.com/typicode/husky",
+    "publisher": "typicode",
+    "weeklyDownloads": 35517243,
+    "versions": 215,
+    "verified": "2026-08-26"
+  },
+  "license-checker": {
+    "repo": "ssh://git@github.com/davglass/license-checker",
+    "publisher": "davglass",
+    "weeklyDownloads": 1016808,
+    "versions": 74,
+    "verified": "2026-08-26"
+  },
+  "prettier": {
+    "repo": "https://github.com/prettier/prettier",
+    "publisher": "jlongster",
+    "weeklyDownloads": 132935559,
+    "versions": 195,
+    "verified": "2026-08-26"
+  },
+  "prettier-plugin-tailwindcss": {
+    "repo": "https://github.com/tailwindlabs/prettier-plugin-tailwindcss",
+    "publisher": "malfaitrobin",
+    "weeklyDownloads": 9059887,
+    "versions": 261,
+    "verified": "2026-08-26"
+  },
+  "react": {
+    "repo": "https://github.com/react/react",
+    "publisher": "fb",
+    "weeklyDownloads": 172436932,
+    "versions": 2918,
+    "verified": "2026-08-26"
+  },
+  "react-dom": {
+    "repo": "https://github.com/react/react",
+    "publisher": "fb",
+    "weeklyDownloads": 161510683,
+    "versions": 2873,
+    "verified": "2026-08-26"
+  },
+  "tailwindcss": {
+    "repo": "https://github.com/tailwindlabs/tailwindcss",
+    "publisher": "malfaitrobin",
+    "weeklyDownloads": 126443545,
+    "versions": 2654,
+    "verified": "2026-08-26"
+  },
+  "typescript": {
+    "repo": "https://github.com/microsoft/TypeScript",
+    "publisher": "microsoft1es",
+    "weeklyDownloads": 273257696,
+    "versions": 3806,
+    "verified": "2026-08-26"
+  },
+  "typescript-eslint": {
+    "repo": "https://github.com/typescript-eslint/typescript-eslint",
+    "publisher": "jameshenry",
+    "weeklyDownloads": 88554617,
+    "versions": 1547,
+    "verified": "2026-08-26"
+  },
+  "vite": {
+    "repo": "https://github.com/vitejs/vite",
+    "publisher": "yyx990803",
+    "weeklyDownloads": 171647528,
+    "versions": 749,
+    "verified": "2026-08-26"
+  }
+}
