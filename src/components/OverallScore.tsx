@@ -5,10 +5,8 @@ interface OverallScoreProps {
 }
 
 function getScoreLabel(pct: number): { label: string; color: string } {
-  if (pct >= 80)
-    return { label: 'Great foundation', color: 'text-emerald-600' };
-  if (pct >= 60)
-    return { label: 'Good start, room to improve', color: 'text-amber-600' };
+  if (pct >= 80) return { label: 'Great foundation', color: 'text-emerald-600' };
+  if (pct >= 60) return { label: 'Good start, room to improve', color: 'text-amber-600' };
   if (pct >= 40) return { label: 'Needs attention', color: 'text-orange-600' };
   return { label: 'Significant improvements needed', color: 'text-red-600' };
 }
@@ -38,8 +36,7 @@ export function OverallScore({ sections }: OverallScoreProps) {
         </div>
         <div className="text-right">
           {sections.map((s) => {
-            const sPct =
-              s.maxScore > 0 ? Math.round((s.score / s.maxScore) * 100) : 0;
+            const sPct = s.maxScore > 0 ? Math.round((s.score / s.maxScore) * 100) : 0;
             return (
               <div
                 key={s.name}

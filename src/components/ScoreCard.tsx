@@ -16,10 +16,7 @@ interface ScoreCardProps {
 
 export function ScoreCard({ section }: ScoreCardProps) {
   const [expandedChecks, setExpandedChecks] = useState<Set<number>>(new Set());
-  const pct =
-    section.maxScore > 0
-      ? Math.round((section.score / section.maxScore) * 100)
-      : 0;
+  const pct = section.maxScore > 0 ? Math.round((section.score / section.maxScore) * 100) : 0;
 
   function toggleCheck(index: number) {
     setExpandedChecks((prev) => {
@@ -37,9 +34,7 @@ export function ScoreCard({ section }: ScoreCardProps) {
     <div className="rounded-xl border border-stone-200 bg-white shadow-sm">
       <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
         <div className="flex items-center gap-2">
-          <span className="text-lg">
-            {sectionIcons[section.icon] ?? '\uD83D\uDCCA'}
-          </span>
+          <span className="text-lg">{sectionIcons[section.icon] ?? '\uD83D\uDCCA'}</span>
           <h3 className="font-semibold text-stone-900">{section.name}</h3>
         </div>
         <span className="rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-600">
@@ -61,9 +56,7 @@ export function ScoreCard({ section }: ScoreCardProps) {
                   <StatusBadge status={check.status} />
                   <span className="text-sm text-stone-700">{check.label}</span>
                   {check.value !== null && (
-                    <span className="text-xs text-stone-400">
-                      ({String(check.value)})
-                    </span>
+                    <span className="text-xs text-stone-400">({String(check.value)})</span>
                   )}
                 </div>
                 {hasDetail && (
@@ -84,9 +77,7 @@ export function ScoreCard({ section }: ScoreCardProps) {
               </button>
               {isExpanded && hasDetail && (
                 <div className="bg-stone-50 px-5 pt-1 pb-4">
-                  {check.detail && (
-                    <p className="text-sm text-stone-600">{check.detail}</p>
-                  )}
+                  {check.detail && <p className="text-sm text-stone-600">{check.detail}</p>}
                   {check.fix && (
                     <div className="mt-2 rounded-lg border border-stone-200 bg-white px-4 py-3">
                       <p className="text-xs font-medium tracking-wide text-stone-400 uppercase">

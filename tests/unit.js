@@ -10,16 +10,8 @@
  * with no build step or test framework.
  */
 import { test, assert, assertEqual, summarise } from './util.js';
-import {
-  validateTarget,
-  isBlockedHost,
-  isHtmlContentType,
-} from '../src/services/urlGuard.ts';
-import {
-  analyseAll,
-  analyseFirstImpressions,
-  analyseImages,
-} from '../src/services/analyser.ts';
+import { validateTarget, isBlockedHost, isHtmlContentType } from '../src/services/urlGuard.ts';
+import { analyseAll, analyseFirstImpressions, analyseImages } from '../src/services/analyser.ts';
 
 console.log('unit: content-checker');
 
@@ -47,11 +39,7 @@ await test('guard: rejects unparseable input', () => {
 });
 
 await test('guard: rejects non-HTTP schemes', () => {
-  for (const url of [
-    'file:///etc/passwd',
-    'ftp://example.com/x',
-    'data:text/html,<h1>hi</h1>',
-  ]) {
+  for (const url of ['file:///etc/passwd', 'ftp://example.com/x', 'data:text/html,<h1>hi</h1>']) {
     const result = validateTarget(url);
     assert(!result.ok, `${url} should be rejected`);
     assertEqual(result.message, 'Only HTTP/HTTPS URLs are allowed', 'message');
@@ -59,12 +47,7 @@ await test('guard: rejects non-HTTP schemes', () => {
 });
 
 await test('guard: blocks RFC1918 private ranges', () => {
-  for (const host of [
-    '10.0.0.1',
-    '172.16.0.1',
-    '172.31.255.254',
-    '192.168.1.1',
-  ]) {
+  for (const host of ['10.0.0.1', '172.16.0.1', '172.31.255.254', '192.168.1.1']) {
     assert(isBlockedHost(host), `${host} must be blocked`);
     assert(!validateTarget(`http://${host}/`).ok, `${host} via validateTarget`);
   }
@@ -86,13 +69,7 @@ await test('guard: blocks cloud metadata at 169.254.169.254', () => {
 });
 
 await test('guard: blocks IPv6 loopback, unique-local and link-local', () => {
-  for (const host of [
-    '[::1]',
-    '::1',
-    '[fc00::1]',
-    '[fd12:3456::1]',
-    '[fe80::1]',
-  ]) {
+  for (const host of ['[::1]', '::1', '[fc00::1]', '[fd12:3456::1]', '[fe80::1]']) {
     assert(isBlockedHost(host), `${host} must be blocked`);
   }
 });
@@ -107,24 +84,14 @@ await test('guard: a trailing DNS root dot does not bypass the blocklist', () =>
   // "localhost." is the fully-qualified form of "localhost" and resolves to the
   // same address, so without normalisation every name-based rule below is
   // evaded by appending one character.
-  for (const host of [
-    'localhost.',
-    'db.internal.',
-    'printer.local.',
-    'app.localhost.',
-  ]) {
+  for (const host of ['localhost.', 'db.internal.', 'printer.local.', 'app.localhost.']) {
     assert(isBlockedHost(host), `${host} must be blocked`);
     assert(!validateTarget(`http://${host}/`).ok, `${host} via validateTarget`);
   }
 });
 
 await test('guard: hostname matching is case-insensitive', () => {
-  for (const host of [
-    'LOCALHOST',
-    'LocalHost.',
-    'DB.INTERNAL',
-    'Printer.Local',
-  ]) {
+  for (const host of ['LOCALHOST', 'LocalHost.', 'DB.INTERNAL', 'Printer.Local']) {
     assert(isBlockedHost(host), `${host} must be blocked`);
   }
 });
@@ -189,11 +156,7 @@ await test('analyser: section maxScores match the documented 25/25/15/10/25', ()
   // CLAUDE.md publishes these totals and they must stay in sync with
   // precompute.js in the AEO-Audit-Tool (Content Checker Pro).
   const sections = analyseAll(emptyPage());
-  assertEqual(
-    sections.map((s) => s.maxScore).join(','),
-    '25,25,15,10,25',
-    'per-section maxScore',
-  );
+  assertEqual(sections.map((s) => s.maxScore).join(','), '25,25,15,10,25', 'per-section maxScore');
 });
 
 await test('analyser: total maxScore is exactly 100', () => {
@@ -205,10 +168,7 @@ await test('analyser: every section maxScore equals the sum of its checks', () =
   // Holds for all five sections and for pages with and without images. A header
   // reading n/15 above checks totalling 5 is the bug this pins down: the user
   // sees points disappear with no row accounting for them.
-  for (const page of [
-    emptyPage(),
-    emptyPage({ images: [{ src: '/a.png', alt: 'x' }] }),
-  ]) {
+  for (const page of [emptyPage(), emptyPage({ images: [{ src: '/a.png', alt: 'x' }] })]) {
     for (const section of analyseAll(page)) {
       const sum = section.checks.reduce((n, c) => n + c.maxPoints, 0);
       assertEqual(sum, section.maxScore, `${section.name} check maxPoints sum`);
@@ -281,14 +241,8 @@ await test('analyser: scores stay within 0..maxScore for both extremes', () => {
     internalLinks: [{ href: '/about', text: 'About the team' }],
     externalLinks: [{ href: 'https://example.org', text: 'Reference source' }],
     schemaMarkup: [{ type: 'FAQPage', raw: '{}' }],
-    paragraphs: Array.from(
-      { length: 10 },
-      (_, i) => `Paragraph ${i} of body copy.`,
-    ),
-    bodyText: Array.from(
-      { length: 10 },
-      (_, i) => `Paragraph ${i} of body copy.`,
-    ).join(' '),
+    paragraphs: Array.from({ length: 10 }, (_, i) => `Paragraph ${i} of body copy.`),
+    bodyText: Array.from({ length: 10 }, (_, i) => `Paragraph ${i} of body copy.`).join(' '),
   });
 
   for (const page of [emptyPage(), rich]) {
@@ -338,9 +292,7 @@ await test('analyser: a missing title scores zero and is flagged missing', () =>
 });
 
 await test('analyser: an over-long title is penalised but not zeroed', () => {
-  const section = analyseFirstImpressions(
-    emptyPage({ title: 'A'.repeat(120) }),
-  );
+  const section = analyseFirstImpressions(emptyPage({ title: 'A'.repeat(120) }));
   const titleCheck = section.checks.find((c) => c.label === 'Page title');
   assertEqual(titleCheck.status, 'needs-work', 'status');
   assert(titleCheck.points > 0, 'partial credit');
@@ -351,18 +303,13 @@ await test('analyser: images with no alt text score below fully-described images
   const described = analyseImages(
     emptyPage({ images: [{ src: '/a.png', alt: 'A described image' }] }),
   );
-  const bare = analyseImages(
-    emptyPage({ images: [{ src: '/a.png', alt: null }] }),
-  );
+  const bare = analyseImages(emptyPage({ images: [{ src: '/a.png', alt: null }] }));
   assert(bare.score < described.score, 'missing alt text should score lower');
 });
 
 await test('analyser: every check carries the fields the UI renders', () => {
   for (const section of analyseAll(emptyPage())) {
-    assert(
-      typeof section.icon === 'string' && section.icon,
-      `${section.name} icon`,
-    );
+    assert(typeof section.icon === 'string' && section.icon, `${section.name} icon`);
     for (const c of section.checks) {
       assert(typeof c.label === 'string' && c.label, 'label');
       assert(typeof c.detail === 'string' && c.detail, `${c.label} detail`);

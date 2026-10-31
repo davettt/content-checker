@@ -22,42 +22,22 @@ function parseHtml(html: string, url: string): ParsedPage {
   const title = doc.querySelector('title')?.textContent?.trim() ?? null;
 
   const metaDescription =
-    doc
-      .querySelector('meta[name="description"]')
-      ?.getAttribute('content')
-      ?.trim() ?? null;
+    doc.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ?? null;
 
   const canonical =
-    doc.querySelector('link[rel="canonical"]')?.getAttribute('href')?.trim() ??
-    null;
+    doc.querySelector('link[rel="canonical"]')?.getAttribute('href')?.trim() ?? null;
 
   const metaRobots =
-    doc.querySelector('meta[name="robots"]')?.getAttribute('content')?.trim() ??
-    null;
+    doc.querySelector('meta[name="robots"]')?.getAttribute('content')?.trim() ?? null;
 
   const ogTitle =
-    doc
-      .querySelector('meta[property="og:title"]')
-      ?.getAttribute('content')
-      ?.trim() ?? null;
+    doc.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim() ?? null;
   const ogDescription =
-    doc
-      .querySelector('meta[property="og:description"]')
-      ?.getAttribute('content')
-      ?.trim() ?? null;
+    doc.querySelector('meta[property="og:description"]')?.getAttribute('content')?.trim() ?? null;
   const ogImage =
-    doc
-      .querySelector('meta[property="og:image"]')
-      ?.getAttribute('content')
-      ?.trim() ?? null;
+    doc.querySelector('meta[property="og:image"]')?.getAttribute('content')?.trim() ?? null;
 
-  const hiddenClasses = [
-    'visually-hidden',
-    'sr-only',
-    'screen-reader-only',
-    'hidden',
-    'hide',
-  ];
+  const hiddenClasses = ['visually-hidden', 'sr-only', 'screen-reader-only', 'hidden', 'hide'];
 
   const headings: ParsedPage['headings'] = [];
   doc.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((el) => {
@@ -88,12 +68,7 @@ function parseHtml(html: string, url: string): ParsedPage {
   doc.querySelectorAll('a[href]').forEach((el) => {
     const href = el.getAttribute('href') ?? '';
     const text = el.textContent?.trim() ?? '';
-    if (
-      !href ||
-      href.startsWith('#') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('tel:')
-    ) {
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
       return;
     }
     try {
@@ -136,9 +111,7 @@ function parseHtml(html: string, url: string): ParsedPage {
   const bodyEl = doc.querySelector('body');
   const clonedBody = bodyEl?.cloneNode(true) as HTMLElement | null;
   if (clonedBody) {
-    clonedBody
-      .querySelectorAll('script, style, nav, footer, header')
-      .forEach((el) => el.remove());
+    clonedBody.querySelectorAll('script, style, nav, footer, header').forEach((el) => el.remove());
   }
   const bodyText = clonedBody?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 

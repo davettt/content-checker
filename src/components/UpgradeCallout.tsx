@@ -8,9 +8,7 @@ function getContextualBullets(sections: SectionResult[]): string[] {
   const bullets: string[] = [];
 
   const aiSection = sections.find((s) => s.name === 'AI & Search Readiness');
-  const faqCheck = aiSection?.checks.find(
-    (c) => c.label === 'FAQ-style content',
-  );
+  const faqCheck = aiSection?.checks.find((c) => c.label === 'FAQ-style content');
 
   const structureSection = sections.find((s) => s.name === 'Content Structure');
   const contentChecks = structureSection?.checks ?? [];
@@ -19,15 +17,11 @@ function getContextualBullets(sections: SectionResult[]): string[] {
   );
 
   if (faqCheck?.status !== 'good') {
-    bullets.push(
-      'AI identifies missing questions your audience is searching for',
-    );
+    bullets.push('AI identifies missing questions your audience is searching for');
   }
 
   if (hasStructureIssues) {
-    bullets.push(
-      'Detailed AI analysis with specific, actionable recommendations',
-    );
+    bullets.push('Detailed AI analysis with specific, actionable recommendations');
   }
 
   bullets.push('Score your pages against your top competitors');
@@ -43,9 +37,7 @@ export function UpgradeCallout({ sections }: UpgradeCalloutProps) {
   return (
     <div className="rounded-xl border border-stone-200 bg-gradient-to-br from-stone-50 to-stone-100 p-6 text-center shadow-sm">
       <h3 className="text-lg font-semibold text-stone-900">
-        {hasResults
-          ? 'Want to fix these issues faster?'
-          : 'Want deeper analysis?'}
+        {hasResults ? 'Want to fix these issues faster?' : 'Want deeper analysis?'}
       </h3>
 
       {hasResults && bullets.length > 0 ? (
@@ -59,9 +51,8 @@ export function UpgradeCallout({ sections }: UpgradeCalloutProps) {
         </ul>
       ) : (
         <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
-          Content Checker Pro uses AI to analyse your content, identify missing
-          questions, and score your pages against competitors — with branded PDF
-          reports.
+          Content Checker Pro uses AI to analyse your content, identify missing questions, and score
+          your pages against competitors — with branded PDF reports.
         </p>
       )}
 
@@ -71,10 +62,20 @@ export function UpgradeCallout({ sections }: UpgradeCalloutProps) {
         rel="noopener noreferrer"
         className="mt-5 inline-block rounded-lg bg-stone-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-stone-800"
       >
-        Content Checker Pro — $10 USD
+        Content Checker Pro — $39 USD
       </a>
-      <p className="mt-2 text-xs text-stone-400">
-        One-time purchase, no subscription.
+      <p className="mt-2 text-xs text-stone-400">One-time purchase, no subscription.</p>
+      <p className="mt-1 text-xs text-stone-400">
+        Or get all 7 paid Tiong Creative Mac apps in the{' '}
+        <a
+          href="https://tiongcreative.com.au/bundle/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-stone-600"
+        >
+          bundle for $149 USD
+        </a>
+        .
       </p>
     </div>
   );

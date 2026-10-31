@@ -43,8 +43,7 @@ export default defineConfig({
             res.end(html);
           } catch (err) {
             res.statusCode = 502;
-            const message =
-              err instanceof Error ? err.message : 'Failed to fetch';
+            const message = err instanceof Error ? err.message : 'Failed to fetch';
             res.end(`Could not fetch the page: ${message}`);
           }
         });

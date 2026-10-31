@@ -8,8 +8,7 @@ export function Header() {
         </h1>
       </div>
       <p className="mx-auto max-w-lg text-lg text-stone-600">
-        Check if your website content is working hard for you — in search
-        engines and AI answers.
+        Check if your website content is working hard for you — in search engines and AI answers.
       </p>
       <p className="mt-2 text-xs text-stone-400">
         A{' '}

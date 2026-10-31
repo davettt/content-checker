@@ -15,12 +15,7 @@ function App() {
   const [pageTitle, setPageTitle] = useState<string | null>(null);
   const [pageInfo, setPageInfo] = useState<Pick<
     ParsedPage,
-    | 'title'
-    | 'metaDescription'
-    | 'canonical'
-    | 'ogTitle'
-    | 'ogDescription'
-    | 'ogImage'
+    'title' | 'metaDescription' | 'canonical' | 'ogTitle' | 'ogDescription' | 'ogImage'
   > | null>(null);
 
   async function handleCheck(url: string) {
@@ -92,9 +87,8 @@ function App() {
 
           <div className="mt-8 text-center text-sm text-stone-500">
             <p>
-              Checks your page title, meta tags, headings, images, links, schema
-              markup, and AI search readiness. All analysis runs in your browser
-              — no data is stored.
+              Checks your page title, meta tags, headings, images, links, schema markup, and AI
+              search readiness. All analysis runs in your browser — no data is stored.
             </p>
           </div>
 

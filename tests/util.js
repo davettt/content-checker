@@ -28,9 +28,7 @@ export function assert(condition, message) {
 
 export function assertEqual(actual, expected, message) {
   if (actual !== expected) {
-    throw new Error(
-      `${message ?? 'not equal'}: expected ${expected}, got ${actual}`,
-    );
+    throw new Error(`${message ?? 'not equal'}: expected ${expected}, got ${actual}`);
   }
 }
 

@@ -21,13 +21,7 @@ const GENERIC_LINK_TEXT = [
   'back',
 ];
 
-const GENERIC_LINK_PATTERNS = [
-  /^more\s*[→›»>]/i,
-  /^browse\s/i,
-  /^see\s/i,
-  /^view\s/i,
-  /\s[→›»>]$/,
-];
+const GENERIC_LINK_PATTERNS = [/^more\s*[→›»>]/i, /^browse\s/i, /^see\s/i, /^view\s/i, /\s[→›»>]$/];
 
 function check(
   label: string,
@@ -153,9 +147,7 @@ export function analyseFirstImpressions(page: ParsedPage): SectionResult {
   }
 
   // Open Graph
-  const ogPresent = [page.ogTitle, page.ogDescription, page.ogImage].filter(
-    Boolean,
-  ).length;
+  const ogPresent = [page.ogTitle, page.ogDescription, page.ogImage].filter(Boolean).length;
   if (ogPresent === 3) {
     checks.push(
       check(
@@ -426,8 +418,7 @@ export function analyseContentStructure(page: ParsedPage): SectionResult {
   // Paragraph structure
   if (page.paragraphs.length > 0) {
     const avgLen =
-      page.paragraphs.reduce((sum, p) => sum + p.split(/\s+/).length, 0) /
-      page.paragraphs.length;
+      page.paragraphs.reduce((sum, p) => sum + p.split(/\s+/).length, 0) / page.paragraphs.length;
     if (avgLen > 80) {
       checks.push(
         check(
@@ -516,12 +507,8 @@ export function analyseImages(page: ParsedPage): SectionResult {
     return { name: 'Images', icon: 'image', checks, score: 5, maxScore: 15 };
   }
 
-  const withAlt = page.images.filter(
-    (img) => img.alt !== null && img.alt.trim() !== '',
-  );
-  const withoutAlt = page.images.filter(
-    (img) => img.alt === null || img.alt.trim() === '',
-  );
+  const withAlt = page.images.filter((img) => img.alt !== null && img.alt.trim() !== '');
+  const withoutAlt = page.images.filter((img) => img.alt === null || img.alt.trim() === '');
   const pct = Math.round((withAlt.length / total) * 100);
 
   checks.push(
@@ -679,9 +666,7 @@ export function analyseLinks(page: ParsedPage): SectionResult {
       if (GENERIC_LINK_PATTERNS.some((p) => p.test(text))) return true;
       return false;
     });
-    const genericPct = Math.round(
-      (genericLinks.length / allLinks.length) * 100,
-    );
+    const genericPct = Math.round((genericLinks.length / allLinks.length) * 100);
     if (genericLinks.length === 0) {
       checks.push(
         check(
@@ -748,13 +733,9 @@ export function analyseAiReadiness(page: ParsedPage): SectionResult {
   ];
 
   if (page.schemaMarkup.length > 0) {
-    const validSchemas = page.schemaMarkup.filter(
-      (s) => s.type !== 'Invalid JSON-LD',
-    );
+    const validSchemas = page.schemaMarkup.filter((s) => s.type !== 'Invalid JSON-LD');
     const types = validSchemas.map((s) => s.type).join(', ');
-    const hasRichSchema = validSchemas.some((s) =>
-      RICH_SCHEMA_TYPES.includes(s.type),
-    );
+    const hasRichSchema = validSchemas.some((s) => RICH_SCHEMA_TYPES.includes(s.type));
 
     if (validSchemas.length === 0) {
       checks.push(
@@ -785,12 +766,9 @@ export function analyseAiReadiness(page: ParsedPage): SectionResult {
       // based on actual page content
       const suggestions: string[] = [];
       // Only suggest FAQPage if there are multiple actual questions (with ?)
-      const questionHeadings = page.headings.filter((h) =>
-        h.text.includes('?'),
-      ).length;
+      const questionHeadings = page.headings.filter((h) => h.text.includes('?')).length;
       const bodyLower = page.bodyText.toLowerCase();
-      if (questionHeadings >= 3)
-        suggestions.push('FAQPage for your Q&A content');
+      if (questionHeadings >= 3) suggestions.push('FAQPage for your Q&A content');
       if (bodyLower.includes('price') || bodyLower.includes('buy'))
         suggestions.push('Product for items you sell');
 
@@ -838,12 +816,9 @@ export function analyseAiReadiness(page: ParsedPage): SectionResult {
   const questionPatterns = page.headings.filter(
     (h) =>
       h.text.includes('?') ||
-      /^(what|how|why|when|where|who|can|do|does|is|are|will|should)\b/i.test(
-        h.text,
-      ),
+      /^(what|how|why|when|where|who|can|do|does|is|are|will|should)\b/i.test(h.text),
   ).length;
-  const bodyQuestions = (page.bodyText.match(/[.!?]\s+[A-Z][^.!?]*\?/g) ?? [])
-    .length;
+  const bodyQuestions = (page.bodyText.match(/[.!?]\s+[A-Z][^.!?]*\?/g) ?? []).length;
   const totalQuestions = questionPatterns + bodyQuestions;
 
   if (totalQuestions >= 3) {

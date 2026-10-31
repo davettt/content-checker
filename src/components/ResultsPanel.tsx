@@ -9,12 +9,7 @@ interface ResultsPanelProps {
   pageTitle: string | null;
   pageInfo: Pick<
     ParsedPage,
-    | 'title'
-    | 'metaDescription'
-    | 'canonical'
-    | 'ogTitle'
-    | 'ogDescription'
-    | 'ogImage'
+    'title' | 'metaDescription' | 'canonical' | 'ogTitle' | 'ogDescription' | 'ogImage'
   > | null;
 }
 
@@ -23,12 +18,7 @@ function truncate(text: string, max: number): string {
   return text.slice(0, max) + '...';
 }
 
-export function ResultsPanel({
-  sections,
-  url,
-  pageTitle,
-  pageInfo,
-}: ResultsPanelProps) {
+export function ResultsPanel({ sections, url, pageTitle, pageInfo }: ResultsPanelProps) {
   return (
     <div className="mx-auto mt-6 max-w-2xl">
       <div className="mb-2 text-center">
@@ -54,9 +44,7 @@ export function ResultsPanel({
             <div>
               <dt className="font-medium text-stone-700">Title</dt>
               <dd className="text-stone-500">
-                {pageInfo.title ?? (
-                  <span className="text-red-400 italic">Not set</span>
-                )}
+                {pageInfo.title ?? <span className="text-red-400 italic">Not set</span>}
               </dd>
             </div>
             <div>
@@ -89,9 +77,7 @@ export function ResultsPanel({
                     pageInfo.ogImage && 'image',
                   ]
                     .filter(Boolean)
-                    .join(', ') || (
-                    <span className="text-amber-500 italic">Not set</span>
-                  )}
+                    .join(', ') || <span className="text-amber-500 italic">Not set</span>}
                 </dd>
               </div>
             </div>
@@ -113,8 +99,8 @@ export function ResultsPanel({
 
       <footer className="mt-8 pb-8 text-center text-sm text-stone-500">
         <p>
-          Content Checker analyses publicly visible HTML. Results are based on
-          rule-based checks, not AI.
+          Content Checker analyses publicly visible HTML. Results are based on rule-based checks,
+          not AI.
         </p>
         <p className="mt-2 text-xs text-stone-400">
           &copy; {new Date().getFullYear()}{' '}
